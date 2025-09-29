@@ -1,0 +1,113 @@
+<?php
+    session_start();
+?>
+    
+    <!DOCTYPE html>
+    <html lang="en">
+    
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ChxrpxnLostNFound</title>
+        <link rel="stylesheet" href="styles.css">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+            integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    </head>
+    
+    <body>
+        <!-- nevbar -->
+        <div>
+            <nav class="navbar navbar-light bg-light">
+                <div class="navmy">
+                    <a href="#" class="navbar-brand" style="color: maroon;">CHXRPXN</a>
+                    <span class="navbar-brand">Lost and Found</span>
+                </div>
+            </nav>
+        </div>
+        
+        <!-- nevbar -->
+        
+        <div class="mybg">
+            <div class="griddI">
+                <div>
+
+                    <div class="text-center">
+                        <h3 class="thfont mb-3">ของหายอยากได้คืน</h3>
+                        <img src="media/Fx2vlKWXgAA9RBx.gif" class="Rounded" width="400">
+                    </div>
+
+                    <div class="divcenter">
+                        <p>--&nbsp;&nbsp;Always With Me &nbsp;&#9829;</p>
+                        <audio id="myAudio" controls autoplay>
+                            <source src="media/AlwaysWithMe.mp3" type="audio/mpeg">
+                        </audio>
+
+                        <script>
+                            document.addEventListener('DOMContentLoaded', function() {
+                                var audio = document.getElementById('myAudio');
+                                audio.play();
+                            });
+                        </script>
+
+                    </div>
+                        
+                </div>
+                        
+                <div>
+                        <div class="container mt-5">
+                            <!-- <h1>CHXRPXN Lost and Found</h1> -->
+                            <?php
+                            if(isset($_SESSION["success"])){
+                            ?>
+                            <div class="alert alert-success" role="alert">
+                                <?php 
+                                echo $_SESSION['success'];
+                                    unset ($_SESSION['success']);
+                                ?>
+                            </div>
+                            <?php
+                            }else if(isset($_SESSION['error'])){
+                            ?>
+                                <div class="alert alert-danger" role="alert">
+                                <?php 
+                                echo $_SESSION['error'];
+                                unset ($_SESSION['error']);
+                                ?>
+                                </div>
+                            <?php
+                            }
+                            ?>
+                            <form action="sendinfo.php" method="POST" enctype="multipart/form-data">
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Name</label>
+                                    <input type="text" class="form-control thfont" id="name" name="name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="tel" class="form-label">Tel</label>
+                                    <input type="number" class="form-control thfont" id="tel" name="tel" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">List</label>
+                                    <input type="text" class="form-control thfont" id="list" name="list" placeholder="รายการของหาย" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Detail</label>
+                                    <input type="text" class="form-control thfont" id="detail" name="detail" placeholder="รายละเอียดรูปลักษณ์">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="pic" class="form-label">Picture</label>
+                                    <input type="file" class="form-control thfont" id="pic" name="pic">
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" name="submit" class="btn btn-primary">Submit</button>
+                                </div>
+                            </form>
+                        </div>
+                </div>
+                        
+            </div>
+        </div>
+    </body>
+    
+    </html>

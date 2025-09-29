@@ -1,0 +1,35 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab&family=Prompt:wght@400&display=swap');
+*{
+    font-family: 'Roboto Slab', sans-serif;
+}
+.navmy{
+    margin: 0 0 0 30px;
+}
+.thfont{
+    font-family: 'Prompt', sans-serif;
+}
+.griddI{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 50px;
+    margin: 20px;
+}
+.divcenter{
+    width: 50%;
+    /* margin-top: 20px; */
+    padding-top: 20px;
+    margin: 0 auto;
+    text-align: center;
+}
+.text-center{
+    padding-top: 40px;
+}
+body{
+    background-image: url(media/wallcat.png);
+}
+/* .btn-primary{
+    color: #fff;
+    background-color: #ee6e24;
+    border-color: #ff9152;
+} */
